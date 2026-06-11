@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pmfby-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pmfby_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/sample-data.sql:/docker-entrypoint-initdb.d/02-sample-data.sql
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pmfby-network
+
+  tomcat:
+    build: .
+    container_name: pmfby-tomcat
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: pmfby_db
+      DB_USER: root
+      DB_PASSWORD: root
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./src/main/webapp:/usr/local/tomcat/webapps/crop-insurance
+      - tomcat_logs:/usr/local/tomcat/logs
+      - uploads:/var/uploads/pmfby
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - pmfby-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/crop-insurance"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  mysql_data:
+    driver: local
+  tomcat_logs:
+    driver: local
+  uploads:
+    driver: local
+
+networks:
+  pmfby-network:
+    driver: bridge

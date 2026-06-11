@@ -1,0 +1,8 @@
+com\pmfby\util\DatabaseConnection.class
+com\pmfby\dao\FarmerDAO.class
+com\pmfby\model\Claim.class
+com\pmfby\controller\ClaimServlet.class
+com\pmfby\model\ClaimSettlement.class
+com\pmfby\model\LossAssessment.class
+com\pmfby\dao\ClaimDAO.class
+com\pmfby\model\Farmer.class

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMFBY - Crop Insurance Claims Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🌾 PMFBY Crop Insurance Claims</h1>
+                <p class="subtitle">Expedited Insurance Settlement System for Indian Farmers</p>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="#" onclick="loadPage('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="loadPage('submit-claim')">Submit Claim</a></li>
+                <li><a href="#" onclick="loadPage('track-claim')">Track Claim</a></li>
+                <li><a href="#" onclick="loadPage('assessments')">Assessments</a></li>
+                <li><a href="#" onclick="loadPage('settlements')">Settlements</a></li>
+                <li><a href="#" onclick="loadPage('analytics')">Analytics</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div id="content-area"></div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 PMFBY - Crop Insurance Management System. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/claim-submit.js"></script>
+    <script src="js/claim-tracking.js"></script>
+</body>
+</html>

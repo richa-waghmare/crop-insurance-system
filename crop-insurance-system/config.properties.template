@@ -1,0 +1,54 @@
+# PMFBY Crop Insurance - Configuration Template
+# Copy this file to config.properties and update values
+
+# Database Configuration
+db.host=localhost
+db.port=3306
+db.name=pmfby_db
+db.user=root
+db.password=root
+db.driver=com.mysql.cj.jdbc.Driver
+
+# Application Configuration
+app.name=PMFBY Crop Insurance Claims Management
+app.version=1.0.0
+app.environment=development
+
+# Server Configuration
+server.port=8080
+server.context-path=/crop-insurance
+
+# Email Configuration (for future use)
+mail.smtp.host=smtp.gmail.com
+mail.smtp.port=587
+mail.smtp.user=your-email@gmail.com
+mail.smtp.password=your-app-password
+mail.smtp.from=noreply@pmfby.com
+
+# SMS Configuration (for future use)
+sms.api.key=your-api-key
+sms.api.url=https://api.sms-provider.com/send
+
+# File Upload Configuration
+upload.dir=/var/uploads/pmfby
+upload.max-size=10MB
+
+# Logging Configuration
+log.level=INFO
+log.file=/var/logs/pmfby/application.log
+
+# Security Configuration
+jwt.secret=your-secret-key-here-change-in-production
+jwt.expiration=86400
+cors.allowed-origins=http://localhost:3000,https://yourdomain.com
+
+# Payment Gateway (for future use)
+payment.gateway=razorpay
+payment.key.id=your-key-id
+payment.key.secret=your-key-secret
+
+# Feature Flags
+feature.email.enabled=false
+feature.sms.enabled=false
+feature.payment.enabled=false
+feature.api.enabled=true
